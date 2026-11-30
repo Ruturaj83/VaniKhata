@@ -109,3 +109,15 @@ npm start
 ```
 
 Then visit `http://localhost:3000`. Run `npm test` to execute the parser, ledger, confirmation-language and voice-session auto-resume checks.
+## Deploy to Netlify
+
+The root `netlify.toml` is configured for Git-connected Netlify deployments. It runs `npm test` and publishes the `public/` directory, where the app entry point `index.html` lives. Keep the repository root as the Netlify base directory when `public/` is directly inside the repository. See [NETLIFY-DEPLOY.md](./NETLIFY-DEPLOY.md) for the dashboard settings and 404 troubleshooting steps.
+
+## Deploy to Vercel
+
+This is a static browser app. Vercel serves the existing `public/` folder directly; it does not run the local Node static server or the Docker container. The root `vercel.json` selects the **Other** framework preset, skips the build step, and sets `public` as the output directory. No API keys or environment variables are required.
+
+For direct deployment from the project folder, install Node.js 20+ and run `npx vercel --prod`, then sign in and follow the CLI prompts. See [VERCEL-DEPLOY.md](./VERCEL-DEPLOY.md) for the full steps.
+
+The microphone requires browser permission and a supported speech-recognition service or installed on-device language pack. Vercel provides HTTPS hosting; it does not provide speech recognition. Ledger data remains browser-local, and WhatsApp reminders open a prefilled share link rather than sending automatically.
+
