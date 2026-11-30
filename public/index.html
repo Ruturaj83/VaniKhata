@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#173d2d" />
+  <meta name="description" content="VaniKhata is a voice-first digital udhaar ledger for India's small shopkeepers." />
+  <title>VaniKhata — Your shop's hisaab, by voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="VaniKhata home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v15c0 1.1-.9 2-2 2H9c-1.1 0-2-.9-2-2v-15Z"/><path d="M11 12h10M11 16h7M11 20h5"/><path d="M21.5 5.5v5"/></svg></span>
+        <span><strong>VaniKhata</strong><small>Bolke hisaab rakho</small></span>
+      </a>
+      <div class="shop-switcher"><span class="shop-avatar">MK</span><span><strong>Mohan Kirana Store</strong><small>My shop</small></span><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-page="customers"><span class="nav-icon">♙</span>Customers <span class="nav-count" id="customerCount">8</span></button>
+        <button class="nav-item" data-page="activity"><span class="nav-icon">⇄</span>Transactions</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="status-dot"></span><div><strong>Saved on this device</strong><small>Your ledger stays with you</small></div></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings & backup</button>
+        <div class="profile-row"><span class="profile-avatar">M</span><span><strong>Mohanbhai</strong><small>Shop owner</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v15c0 1.1-.9 2-2 2H9c-1.1 0-2-.9-2-2v-15Z"/><path d="M11 12h10M11 16h7M11 20h5"/></svg></span><strong>VaniKhata</strong></div>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
+        <div class="top-actions">
+          <span class="voice-session-indicator" id="voiceSessionIndicator" hidden><span class="voice-session-dot"></span><span id="voiceSessionLabel">Voice session · Listening</span><button type="button" class="voice-session-stop" id="voiceSessionStop">Stop</button></span>
+          <span class="today-label" id="todayLabel">Today</span>
+          <label class="language-select"><span>◉</span><select id="languageSelect" aria-label="Voice language"><option value="hi-IN">हिन्दी</option><option value="gu-IN">ગુજરાતી</option><option value="mr-IN">मराठी</option><option value="en-IN">English</option></select><span class="select-caret">⌄</span></label>
+          <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-home">
+          <div class="welcome-row">
+            <div><p class="eyebrow">SATURDAY, NOVEMBER 28</p><h1>Good afternoon, Mohanbhai <span class="wave">✳</span></h1><p class="subheading">Aaj ka hisaab, ekdum aasaan.</p></div>
+            <div class="date-chip"><span>☼</span><span id="fullDate">28 November 2026</span></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card total-card"><div class="stat-top"><span class="stat-icon green-icon">₹</span><span class="stat-trend neutral">Live balance</span></div><p class="stat-label">Total udhaar baaki</p><h2 id="totalOutstanding">₹0</h2><div class="stat-foot"><span class="mini-dot"></span> Across <strong id="pendingCustomerCount">0 customers</strong></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon amber-icon">↗</span><span class="stat-period">Today</span></div><p class="stat-label">Udhaar diya</p><h2 id="creditToday">₹0</h2><div class="stat-foot muted-foot">Credit added today</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue-icon">↙</span><span class="stat-period">Today</span></div><p class="stat-label">Paise mile</p><h2 id="paymentsToday">₹0</h2><div class="stat-foot muted-foot">Payments collected</div></article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="voice-card">
+              <div class="voice-card-heading"><div><span class="live-pill"><span></span> VOICE-FIRST LEDGER</span><h2>Bas boliye, hisaab ho jayega.</h2><p>Mic ek baar shuru karein. Main sunta rahunga, sawaal poochunga aur confirm karwaunga.</p></div><span class="sound-mark">〰</span></div>
+              <div class="voice-stage" id="voiceStage">
+                <div class="voice-orbit orbit-one"></div><div class="voice-orbit orbit-two"></div>
+                <button class="mic-button" id="micButton" aria-label="Start voice session" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="6" width="14" height="25" rx="7"></rect><path d="M11 23v2a13 13 0 0 0 26 0v-2M24 38v5m-7 0h14"></path></svg></button>
+                <p class="mic-status" id="micStatus">Tap once to start voice session</p>
+                <p class="mic-hint" id="micHint">Speak naturally. I will listen, ask questions and confirm before saving.</p>
+              </div>
+              <div class="transcript-row" id="transcriptRow" hidden><span class="transcript-label">LIVE TRANSCRIPT</span><p id="liveTranscript"></p></div>
+              <div class="voice-examples"><span>TRY SAYING</span><button data-example="Ramesh bhai ne 450 ka saaman udhaar diya">+ Credit diya</button><button data-example="Sunita ben ne 200 wapas kiye">+ Payment mila</button><button data-example="Aaj kitna udhaar baaki hai">Daily total</button></div>
+              <button class="typing-toggle" id="typingToggle"><span>⌨</span> Type instead</button>
+              <form class="typed-form" id="typedForm" hidden><input id="typedInput" placeholder="Type what you would say..." autocomplete="off"/><button type="submit">Send</button></form>
+              <div class="browser-note" id="browserNote"></div>
+              <section class="speech-recovery" id="speechRecovery" aria-live="polite">
+                <span class="recovery-icon" id="recoveryIcon">✓</span>
+                <div class="recovery-copy"><strong id="voiceRecoveryTitle">Voice setup</strong><p id="voiceRecoveryMessage">Checking your browser's speech support…</p></div>
+                <div class="recovery-actions"><button class="recovery-button" id="installSpeechPack" type="button" hidden>Set up offline voice</button><button class="recovery-button" id="tryOnlineSpeech" type="button" hidden>Try online voice</button><button class="recovery-button secondary" id="retrySpeech" type="button" hidden>Try again</button></div>
+              </section>
+            </section>
+
+            <aside class="side-column">
+              <section class="summary-card">
+                <div class="section-heading"><div><p class="eyebrow">YOUR BUSINESS</p><h3>Quick summary</h3></div><span class="summary-icon">✦</span></div>
+                <div class="summary-line"><span>Customers with due</span><strong id="summaryDueCount">0</strong></div>
+                <div class="summary-line"><span>Transactions today</span><strong id="transactionsToday">0</strong></div>
+                <div class="summary-line"><span>Average customer due</span><strong id="averageDue">₹0</strong></div>
+                <button class="text-link" data-goto="reports">View full report <span>→</span></button>
+              </section>
+              <section class="tip-card"><div class="tip-icon">☼</div><div><strong>Small tip</strong><p>Record udhaar right when it happens. Your hisaab stays clear, even on a busy day.</p></div></section>
+            </aside>
+          </div>
+
+          <section class="recent-section">
+            <div class="section-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent transactions</h3></div><button class="text-link" data-goto="activity">See all <span>→</span></button></div>
+            <div class="transaction-table" id="recentTransactions"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-customers">
+          <div class="page-heading"><div><p class="eyebrow">YOUR PEOPLE</p><h1>Customers</h1><p class="subheading">Har customer ka hisaab, ek jagah.</p></div><button class="primary-button" id="addCustomerButton">＋ Add customer</button></div>
+          <div class="toolbar customer-toolbar"><label class="search-box"><span>⌕</span><input id="customerSearch" placeholder="Search name or phone number..." /></label><div class="filter-pills customer-filter-pills" aria-label="Filter customers"><button class="filter-pill active" data-customer-filter="all">All</button><button class="filter-pill" data-customer-filter="due">With dues</button><button class="filter-pill" data-customer-filter="clear">Clear</button></div><span class="sort-label">Highest due first ↓</span></div>
+          <div class="customer-grid" id="customerGrid"></div>
+          <div class="customer-detail" id="customerDetail" hidden></div>
+        </section>
+
+        <section class="page" id="page-activity">
+          <div class="page-heading"><div><p class="eyebrow">LEDGER HISTORY</p><h1>Transactions</h1><p class="subheading">Every credit and payment, recorded clearly.</p></div><button class="secondary-button" id="undoButton">↶ Undo last entry</button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="activitySearch" placeholder="Search customer or transcript..." /></label><div class="filter-pills"><button class="filter-pill active" data-filter="all">All</button><button class="filter-pill" data-filter="credit">Credit</button><button class="filter-pill" data-filter="payment">Payments</button></div></div>
+          <div class="transaction-table full-table" id="allTransactions"></div>
+          <p class="table-footnote">Transactions are stored on this device. Reversed entries remain in history for reference.</p>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><p class="eyebrow">AT A GLANCE</p><h1>Reports</h1><p class="subheading">Understand your shop's udhaar at a glance.</p></div><span class="date-chip">This month</span></div>
+          <div class="report-grid" id="reportStats"></div>
+          <section class="report-card"><div class="section-heading"><div><p class="eyebrow">CUSTOMER DUES</p><h3>Who has the highest pending balance?</h3></div></div><div id="dueBars" class="due-bars"></div></section>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><p class="eyebrow">YOUR DEVICE, YOUR DATA</p><h1>Settings & backup</h1><p class="subheading">Manage language, speech and your ledger data.</p></div></div>
+          <div class="settings-grid">
+            <section class="setting-card"><div class="setting-icon">◉</div><div><h3>Voice language</h3><p>Choose the language VaniKhata listens and responds in.</p><label class="setting-select"><select id="settingsLanguage"><option value="hi-IN">Hindi</option><option value="gu-IN">Gujarati</option><option value="mr-IN">Marathi</option><option value="en-IN">English</option></select></label></div></section>
+            <section class="setting-card"><div class="setting-icon">🎙</div><div><h3>Speech recognition</h3><p id="speechCapability">Checking browser support…</p><span class="key-status" id="speechStatus">Checking</span><p class="setting-help" id="speechPrivacyNote">Browser speech recognition may use an online service unless an on-device language pack is installed.</p><button class="secondary-button" id="settingsInstallSpeechPack" type="button" hidden>Set up offline voice</button></div></section>
+            <section class="setting-card"><div class="setting-icon">⇧</div><div><h3>Export your ledger</h3><p>Download customers and transaction history as a JSON backup.</p><button class="secondary-button" id="exportButton">Download backup</button></div></section>
+            <section class="setting-card"><div class="setting-icon">⇩</div><div><h3>Restore a backup</h3><p>Load a previously exported VaniKhata JSON file.</p><label class="secondary-button file-button">Choose backup<input type="file" id="importFile" accept="application/json,.json" hidden></label></div></section>
+            <section class="setting-card danger-setting"><div class="setting-icon">↺</div><div><h3>Reset demo data</h3><p>Restore the original sample shop and transactions on this device.</p><button class="danger-button" id="resetButton">Reset prototype data</button></div></section>
+          </div>
+          <p class="privacy-note"><span>🔒</span> Prototype data is saved in this browser on this device. No account or API key is required.</p>
+        </section>
+      </div>
+      <footer class="footer"><span>VaniKhata <b>•</b> Hisaab rakho, befikr raho.</span><span class="footer-right"><span class="status-dot"></span> Local ledger active</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="customers"><span>♙</span>Customers</button><button data-page="activity"><span>⇄</span>History</button><button data-page="reports"><span>▥</span>Reports</button><button data-page="settings"><span>⚙</span>Settings</button></nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

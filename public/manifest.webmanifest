@@ -1,0 +1,10 @@
+{
+  "name": "VaniKhata - Voice Ledger",
+  "short_name": "VaniKhata",
+  "description": "A voice-first udhaar ledger for small Indian shops.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#173d2d",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
